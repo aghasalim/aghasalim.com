@@ -27,14 +27,22 @@ def level(n):
     return sum(n >= t for t in (1, 4, 10, 25))
 
 
+def tip(date, n):
+    d = datetime.date.fromisoformat(date)
+    what = "No contributions" if n == 0 else f"{n:,} contribution" + ("s" if n != 1 else "")
+    return f"{what} on {d.day} {d:%b %Y}"
+
+
 def render(weeks, total):
     months, cells = [], []
+    last = weeks[-1][-1][0]  # the newest day pulses
     for col, week in enumerate(weeks, 1):
         for date, n in week:
-            if date.endswith("-01"):
-                m = datetime.date.fromisoformat(date).strftime("%b")
-                months.append(f'<span style="grid-column:{col}">{m}</span>')
-            cells.append(f'<i class="l{level(n)}" title="{n} on {date}"></i>')
+            d = datetime.date.fromisoformat(date)
+            if d.day == 1:
+                months.append(f'<span style="grid-column:{col}">{d:%b}</span>')
+            today = " today" if date == last else ""
+            cells.append(f'<i class="l{level(n)}{today}" data-tip="{tip(date, n)}"></i>')
     return (
         f'<section class="heat" aria-label="GitHub contributions in the last year" style="--w:{len(weeks)}">\n'
         f'  <div class="months">{"".join(months)}</div>\n'
@@ -67,4 +75,7 @@ def main():
 
 
 if __name__ == "__main__":
+    assert tip("2026-12-01", 0) == "No contributions on 1 Dec 2026"
+    assert tip("2026-12-10", 1) == "1 contribution on 10 Dec 2026"
+    assert tip("2026-12-10", 1234) == "1,234 contributions on 10 Dec 2026"
     main()
