@@ -84,10 +84,10 @@ h3{font-size:1rem;font-weight:600;margin:0}
 .me:hover{text-decoration:none}
 .me .photo{transition:transform .15s}
 .me:hover .photo{transform:scale(1.04)}
-.hint{position:relative;display:grid;place-items:center;width:98px;height:60px;margin-bottom:34px;margin-right:-6px;font-size:.8rem;white-space:nowrap;color:var(--fg)}
-.hint svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hint{position:relative;display:grid;place-items:center;width:98px;height:60px;margin-bottom:34px;margin-left:-6px;font-size:.8rem;white-space:nowrap;color:var(--fg)}
+.hint svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:scaleX(-1)}
 .hint path{fill:var(--bg);stroke:var(--fg);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.hint b{position:relative;margin:0 8px 4px 0}
+.hint b{position:relative;margin:0 0 4px 8px}
 @media(max-width:640px){.hint{width:82px;height:50px;font-size:.72rem;margin-bottom:24px}}
 .heat{margin:4px 0 8px}
 .heat .months{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:3px;font-size:11px;color:var(--mut);margin-bottom:6px}
@@ -148,7 +148,7 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:v
 <div class="wrap">
 <div class="top">
   <h1><u>Hi, I'm Aghasalim Mustafazada</u></h1>
-  <button class="btn me" type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><span class="hint" aria-hidden="true"><svg viewBox="0 0 120 72" preserveAspectRatio="none"><path d="M14 40a16 16 0 0 1 10-24a20 16 0 0 1 34-8a22 16 0 0 1 36 6a15 15 0 0 1 12 22l13 11l-17 1a18 14 0 0 1-30 14a22 14 0 0 1-36 0a16 14 0 0 1-22-22z"/></svg><b>click me</b></span><img class="photo" src="assets/photo.png" alt="" width="384" height="370"></button>
+  <button class="btn me" type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><img class="photo" src="assets/photo.png" alt="" width="384" height="370"><span class="hint" aria-hidden="true"><svg viewBox="0 0 120 72" preserveAspectRatio="none"><path d="M14 40a16 16 0 0 1 10-24a20 16 0 0 1 34-8a22 16 0 0 1 36 6a15 15 0 0 1 12 22l13 11l-17 1a18 14 0 0 1-30 14a22 14 0 0 1-36 0a16 14 0 0 1-22-22z"/></svg><b>click me</b></span></button>
 </div>
 
 <div class="bio" id="about">
