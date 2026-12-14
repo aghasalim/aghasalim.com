@@ -608,10 +608,12 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:v
     var light = root.getAttribute('data-theme') !== 'dark';
     var b = document.getElementById('theme');
     b.setAttribute('aria-pressed', light ? 'false' : 'true');
+    b.querySelector('.photo').src = light ? 'assets/photo.png' : 'assets/photo-closed.png';
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', light ? '#ffffff' : '#121212');
   }
   sync();
+  new Image().src = 'assets/photo-closed.png';
 
   // copy email
   var cm = document.getElementById('copy-mail');
