@@ -133,7 +133,6 @@ h3{font-size:1rem;font-weight:600;margin:0}
 .card .meta .k{display:none}
 .feat{border-top:0;padding-top:0}
 .feat .tag{display:block;font-size:.85rem;color:var(--mut)}
-.aifig{margin:0 0 10px}.aifig img{display:block;width:100%;height:auto;border-radius:6px}.aifig figcaption{font-size:.8rem;color:var(--mut);margin-top:4px}
 .empty{color:var(--mut)}
 .pub{padding:14px 0;border-top:1px solid var(--line)}
 .pub h3{margin:0 0 4px}
@@ -246,9 +245,8 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:v
 <article class="card feat" id="go2" style="margin-bottom:18px">
   <a class="shot" href="https://github.com/aghasalim/go2-search-rescue" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/aghasalim/go2-search-rescue/main/docs/dashboard.png" alt="" loading="lazy"></a>
   <div class="body">
-    <figure class="aifig"><img src="https://raw.githubusercontent.com/aghasalim/go2-search-rescue/main/docs/banner.jpg" alt="AI-generated illustration of a legged robot finding a person under debris, with a map and path overlay" loading="lazy"><figcaption>Illustration, AI-generated. Not a photo of our robot or test site.</figcaption></figure>
     <span class="tag">Featured, search and rescue robot</span>
-    <h3><span aria-hidden="true" style="font-size:.9em;margin-right:4px">🐕</span><img src="https://www.unitree.com/favicon.ico" alt="Unitree" title="Unitree" width="14" height="14" style="vertical-align:-1px;margin-right:5px;background:#fff;border-radius:3px"><a href="https://github.com/aghasalim/go2-search-rescue">go2-search-rescue</a></h3>
+    <h3><img src="assets/go2-icon.png" alt="" width="32" height="20" style="vertical-align:-3px;margin-right:6px"><a href="https://github.com/aghasalim/go2-search-rescue">go2-search-rescue</a></h3>
     <p>A Unitree Go2 robot dog that goes into a room before a rescuer does. It builds a LiDAR map as it walks, looks for a person lying on the floor, stops about a metre away, marks them on the map and shows the rescuer a live dashboard with a safe path to each person. A team project of three at Howest. My part is the vision language action model that steers the dog from the camera: I made it 27x faster and 4x smaller (161.9 ms to 5.9 ms per action chunk) and it still picks the right turn on 95% of held out frames. Demo on 18 December 2026. Tested in a classroom and in simulation so far, not in a real disaster, and the model has not yet driven the real dog on its own.</p>
     <div class="stack"><span>ros2</span><span>smolvla</span><span>tensorrt</span><span>lidar</span><span>unitree-go2</span></div>
     <div class="btns"><a class="pill" href="https://github.com/aghasalim/go2-search-rescue">View on GitHub</a></div>
