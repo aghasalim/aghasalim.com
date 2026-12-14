@@ -614,16 +614,27 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:v
   }
   sync();
   new Image().src = 'assets/photo-closed.png';
-  // blink: in light mode the eyes shut for a moment every few seconds
+  // blink like a person: about 15 to 20 blinks a minute at uneven gaps, sometimes twice in a row.
+  // One blink takes about 300 ms: the lid drops fast (75 ms), stays shut briefly, then opens slower.
   var ph = document.querySelector('#theme .photo');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) (function blink() {
+  var shut = ph.cloneNode();
+  shut.src = 'assets/photo-closed.png';
+  shut.style.cssText = 'position:absolute;left:0;top:0;opacity:0;pointer-events:none';
+  var wrap = document.createElement('span');
+  wrap.style.cssText = 'position:relative;display:inline-block;line-height:0';
+  ph.parentNode.insertBefore(wrap, ph); wrap.appendChild(ph); wrap.appendChild(shut);
+  function blinkOnce() {
+    if (root.getAttribute('data-theme') === 'dark' || !shut.animate) return;
+    shut.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1, offset: 0.42 }, { opacity: 0 }],
+                 { duration: 260 + Math.random() * 120, easing: 'ease-in-out' });
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) (function next() {
+    var gap = 1500 + Math.min(-Math.log(1 - Math.random()) * 2200, 8000);
     setTimeout(function () {
-      if (root.getAttribute('data-theme') !== 'dark') {
-        ph.src = 'assets/photo-closed.png';
-        setTimeout(function () { if (root.getAttribute('data-theme') !== 'dark') ph.src = 'assets/photo.png'; }, 150);
-      }
-      blink();
-    }, 2500 + Math.random() * 3500);
+      blinkOnce();
+      if (Math.random() < 0.15) setTimeout(blinkOnce, 380);
+      next();
+    }, gap);
   })();
 
   // copy email
