@@ -1,7 +1,7 @@
-# aghasalim.github.io
+# aghasalim.com
 
-My personal site. One hand written page, no build step, no framework, served by
-GitHub Pages straight from this branch. Every figure quoted on the page is
+The personal site of [Aghasalim Mustafazada](https://aghasalim.com). One hand written page, no build step, no framework, served by
+Vercel. Every figure quoted on the page is
 recomputed from the source it was taken from by the checks in `verify/`, and CI
 fails the build if any of them disagrees with the page.
 

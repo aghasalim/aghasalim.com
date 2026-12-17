@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aghasalim.com"
+        }
+      ],
+      "destination": "https://aghasalim.com/$1",
+      "permanent": true
+    }
+  ]
+}
