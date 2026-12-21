@@ -240,8 +240,9 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:v
 </section>
 
 <h2 id="now">Right now</h2>
-<p class="updated">Last updated 27 November 2026.</p>
+<p class="updated">Last updated 21 December 2026.</p>
 <ul class="now">
+  <li><span class="dot live"></span><div><b>ElectroClimb on Xometry Pro.</b> On 21 December Xometry published <a href="https://xometry.pro/en/stories/electroadhesive-wall-climbing-robot/">my story about the climbing robot</a>. My simulation said it climbed hard walls 88% of the time, until I printed the angle of one foot and saw it was standing on its edge. With an honest grip rule it fell to 42%, and three million more training steps did not help. A much softer ankle did. Everything still runs in simulation, the first printed foot comes next.</div></li>
   <li><span class="dot live"></span><div><b>A kill switch for local LLM agents.</b> My bachelor research: a control plane outside the agents that can slow, suspend and stop a group of collaborating agents, and then checks that nothing is left running. In my first baseline, stopping only the visible agent left its sub-agents alive, and rules alone were bypassed by most of my own attack variants. They are my own attacks, so it is only a baseline.</div></li>
   <li><span class="dot live"></span><div><b>Agents and MCP.</b> A teammate and I are building InternAgent, a local internship copilot that runs on Ollama. Every skill it lists has to quote its source, and code checks that the quote is really there. I built the retrieval layer, the MCP servers, the agent that asks for approval before every write, and the guardrail evaluation on a held-out attack set. The repository is private.</div></li>
   <li><span class="dot"></span><div><b>From notebook to device.</b> A waste-sorting classifier with the whole path around it: an Azure ML training pipeline with a quality gate, a FastAPI service on Kubernetes that logs every prediction, and releases where rolling back is one input. On the small end, INT8 models through ONNX Runtime on a Raspberry Pi 5 and ROS 2 nodes on an AgileX Limo Pro. Two quantized models came out fast and wrong, so I check agreement after every compression step.</div></li>
@@ -542,6 +543,7 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:v
 
 <h2 id="gallery">Gallery</h2>
 <div class="gal">
+  <a href="https://xometry.pro/en/stories/electroadhesive-wall-climbing-robot/" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/aghasalim/electroclimb/main/media/hero.png" alt="ElectroClimb model, rendered from the simulation" loading="lazy"><span>ElectroClimb, my story on Xometry Pro (simulation render)</span></a>
   <a href="https://raw.githubusercontent.com/aghasalim/go2-search-rescue/main/docs/go2_in_the_lab.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/aghasalim/go2-search-rescue/main/docs/go2_in_the_lab.jpg" alt="The Go2 robot dog we work with at Howest" loading="lazy"><span>The Go2 robot dog we work with at Howest</span></a>
   <a href="https://raw.githubusercontent.com/aghasalim/go2-search-rescue/main/docs/go2_remote_clip.gif" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/aghasalim/go2-search-rescue/main/docs/go2_remote_clip.gif" alt="Driving the Go2 in class" loading="lazy"><span>Driving the Go2 in class</span></a>
   <a href="https://raw.githubusercontent.com/aghasalim/go2-search-rescue/main/docs/dashboard.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/aghasalim/go2-search-rescue/main/docs/dashboard.png" alt="Go2 rescue dashboard: live camera, map and people found" loading="lazy"><span>Go2 rescue dashboard: live camera, map and people found</span></a>
